@@ -1,0 +1,21 @@
+spring:
+  application:
+    name: ticket-booking
+
+  datasource:
+    # Docker MySQL is exposed on 3308 (3306 = local MySQL install, 3307 = another container).
+    url: ${DB_URL:jdbc:mysql://localhost:3308/ticket_booking}
+    username: ${DB_USERNAME:ticket_app}
+    password: ${DB_PASSWORD:ticket_app_pw}
+
+  jpa:
+    # Schema auto-update is fine for early phases; switch to Flyway/validate later if needed.
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+
+server:
+  port: 8080

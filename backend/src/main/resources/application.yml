@@ -19,3 +19,8 @@ spring:
 
 server:
   port: 8080
+
+logging:
+  level:
+    # Set SQL_LOG_LEVEL=DEBUG to print every SQL statement (handy for spotting N+1 queries).
+    org.hibernate.SQL: ${SQL_LOG_LEVEL:INFO}

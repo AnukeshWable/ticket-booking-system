@@ -23,6 +23,25 @@ Modular monolith: one Spring Boot app split into packages `auth`, `catalog`, `bo
 
 _TODO: Mermaid architecture diagram (Phase 5)._
 
+## API
+
+Full interactive docs: http://localhost:8080/swagger-ui.html. Errors use RFC 9457 `application/problem+json`.
+
+| Method | Path | Description |
+|---|---|---|
+| GET | `/api/events?q=&city=&date=&page=&size=` | Search events (title, show city, show date), paginated |
+| GET | `/api/events/{eventId}` | Event details |
+| GET | `/api/events/{eventId}/shows` | Upcoming shows with venue |
+| GET | `/api/shows/{showId}/seats` | Seat map with status |
+| POST | `/api/admin/venues` | Create venue (rows × seats per row) |
+| POST | `/api/admin/events` | Create event |
+| PUT | `/api/admin/events/{id}` | Update event |
+| POST | `/api/admin/shows` | Create show and generate its seats |
+
+_Admin endpoints are restricted to the ADMIN role from Phase 2._
+
+On first start with an empty database, the app seeds 2 venues, 4 events and 5 upcoming shows (disable with `app.seed.enabled=false`).
+
 ## Booking flow
 
 _TODO: hold → pay → confirm / expire (Phase 3)._
